@@ -1,0 +1,66 @@
+/* Research · SOCRates manuscript, ACM TRUST 2027 venue & co-authored work */
+.page.view-research{padding-top:clamp(28px,3.65vw,60px);width:min(1190px,89%)}
+.r-heading,.r-links,.r-tags,.r-meta{display:flex;align-items:center}
+.r-heading{justify-content:space-between;flex-wrap:wrap;gap:12px 28px;margin-bottom:clamp(28px,3.4vw,48px)}
+.r-heading h1{font-size:clamp(3.3rem,6.3vw,5.65rem);letter-spacing:-.077em;line-height:1.04;font-weight:690}
+.r-heading h1 span{color:var(--blue)}
+.r-heading p{font-size:clamp(1rem,1.4vw,1.22rem);letter-spacing:-.025em;line-height:1.35;color:var(--gray)}
+.r-heading b{color:var(--ink);font-weight:600}
+
+.researchBody{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(290px,.85fr);align-items:start;gap:clamp(28px,4.5%,58px)}
+.publication{position:relative;padding:clamp(28px,3.6vw,54px);background:var(--paper);box-shadow:var(--shade)}
+.canvas .publication{transform:rotate(-.55deg)}
+.publication:before{content:'';position:absolute;left:22px;top:-12px;width:13px;height:52px;border-radius:10px;border:3px solid #9295a4;transform:rotate(-9deg);box-shadow:inset 1px 1px #fff,1px 2px 2px #19120538}
+.researchHead h2{font:700 clamp(2.5rem,4.5vw,4.15rem)/1 Georgia,serif;letter-spacing:-.06em;color:var(--head)}
+.researchHead h3{font:500 clamp(1.25rem,1.95vw,1.68rem)/1.2 Georgia,serif;letter-spacing:-.03em;margin:14px 0 16px;color:var(--ink);text-wrap:balance}
+.researchHead p{font-size:.96rem;color:var(--gray)}
+.researchHead b{color:var(--ink)}
+
+.abstract{margin-top:24px;padding-top:22px;border-top:1px solid var(--line)}
+.abstract h4{font:600 1.28rem/1.1 Georgia,serif;letter-spacing:-.02em;margin-bottom:13px;color:var(--head)}
+.abstract p{font:400 1.07rem/1.62 Georgia,serif;color:var(--ink);max-width:none}
+.abstract p+p{margin-top:14px}
+
+.r-tags{gap:8px;flex-wrap:wrap;margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+.r-tags span{font:450 .78rem/1.3 Plex,monospace;letter-spacing:.035em;text-transform:uppercase;padding:5px 10px;border-radius:4px;background:color-mix(in srgb,var(--blue) 9%,transparent);color:var(--blue)}
+
+.venue,.r-alsoCard{position:relative;background:var(--paper);box-shadow:var(--shade);padding:clamp(24px,2.8vw,34px)}
+.canvas .venue{transform:rotate(1deg);margin-top:14px}
+.canvas .venue:after,.canvas .r-alsoCard:after{content:'';position:absolute;z-index:2;top:-13px;left:33%;width:34%;height:27px;transform:rotate(-3deg);background:repeating-linear-gradient(92deg,#ffffff10 0 2px,#b5a68b0a 3px 4px),linear-gradient(166deg,#e3d5b7cf,#f1e5cdd9 48%,#ebdcbfee 54%,#e1d2afce);clip-path:polygon(0 0,100% 0,99% 20%,100% 39%,99% 51%,100% 66%,99% 80%,100% 100%,1% 100%,0 92%,1% 75%,0 54%,1% 32%);pointer-events:none}
+
+.venue h2{font-size:1.65rem;letter-spacing:-.045em;color:var(--blue);margin-bottom:8px}
+.venue strong{display:block;font-size:.98rem;font-weight:600;color:var(--ink);line-height:1.45}
+.venue p{margin:13px 0;font-size:.96rem;line-height:1.56;color:var(--gray)}
+.r-links{gap:16px 24px;flex-wrap:wrap;margin-top:18px}
+.r-links .link{margin:0;font-size:.95rem}
+
+.r-also{margin-top:clamp(46px,5.5vw,74px)}
+.r-alsoHeading{margin-bottom:20px}
+.r-alsoHeading .eyebrow{margin-bottom:6px}
+.r-alsoHeading h2{font-size:clamp(1.55rem,2.4vw,2.1rem);letter-spacing:-.05em}
+.r-alsoCard{display:grid;grid-template-columns:1.25fr auto;gap:20px 36px;align-items:center}
+.canvas .r-alsoCard{transform:rotate(.35deg)}
+.canvas .r-alsoCard:after{width:clamp(96px,18%,140px);left:50%;transform:translateX(-50%) rotate(-2deg)}
+.r-alsoCard h3{font-size:clamp(1.3rem,1.9vw,1.65rem);letter-spacing:-.04em;margin:4px 0 10px}
+.r-alsoCard p{font-size:.98rem;line-height:1.58;color:var(--gray);max-width:66ch}
+.r-meta{gap:12px 18px;flex-wrap:wrap;margin-top:14px;font:450 .84rem/1.4 Plex,monospace;color:var(--gray)}
+.r-meta span{color:var(--teal);font-weight:550}
+
+.classic .publication,.classic .venue,.classic .r-alsoCard{box-shadow:none;border:1px solid var(--line);background:none;transform:none;margin-top:0}
+.classic .publication:before,.classic .venue:after,.classic .r-alsoCard:after{display:none}
+
+@media(max-width:980px){
+ .researchBody{grid-template-columns:1fr;gap:36px}
+ .canvas .venue{margin-top:0}
+ .r-alsoCard{grid-template-columns:1fr;gap:18px}
+}
+@media(max-width:800px){
+ .page.view-research{width:min(89%,600px)}
+ .r-heading{display:block;margin-bottom:28px}
+ .r-heading h1{font-size:clamp(2.6rem,9.8vw,3.9rem)}
+ .r-heading p{margin-top:10px}
+ .publication{padding:38px 22px 26px}
+ .publication:before{left:14px;height:44px}
+ .researchHead h2{font-size:clamp(2.2rem,9.5vw,3.2rem)}
+ .abstract p{font-size:1.02rem}
+}

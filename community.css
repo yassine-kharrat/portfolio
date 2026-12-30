@@ -1,0 +1,98 @@
+/* Community — full-colour prints with captions on the white margin. */
+.page.view-community{padding-top:clamp(50px,5.2vw,76px)}
+.dfIntro,.dfLessons,.dfStrip{display:grid;align-items:center}
+.dfIntro{grid-template-columns:44% 50%;gap:6%}
+.dfBrand,.dfHeading,.dfRoles>div,.dfPrint span,.dfLinks,.dfControls,.dfControls>div{display:flex;align-items:center}
+.dfBrand{gap:13px;color:var(--gray)}
+.dfBrand img{width:37px;height:37px;border-radius:7px}
+.dfIntro h1{font-size:clamp(2.5rem,5.6vw,4.625rem);font-weight:675;letter-spacing:-.075em;line-height:1.04;margin:19px 0 20px -.05em}
+.dfIntro p{font-size:clamp(1.07rem,1.55vw,1.32rem);max-width:38ch;line-height:1.46;letter-spacing:-.027em;color:var(--ink);text-wrap:pretty}
+.dfRoles{margin:30px 0 0}
+.dfRoles>div{border-top:1px solid var(--line);justify-content:space-between;gap:6px 16px;padding:12px 0;flex-wrap:wrap}
+.dfRoles dt{font-weight:610;letter-spacing:-.035em}
+.dfRoles dd{margin:0;color:var(--gray);font:400 .835rem/1.5 Plex,monospace}
+.dfPrint{width:100%;cursor:zoom-in;padding:clamp(7px,.85vw,11px) clamp(7px,.85vw,11px) 0;transition:translate .2s,box-shadow .2s}
+.dfPrint img{height:auto}
+.dfPrint span{justify-content:center;position:relative;min-height:47px;padding:8px 26px;font:540 clamp(1.33rem,1.9vw,1.6rem)/1.1 Hand,cursive;text-align:center}
+.dfPrint .icon{position:absolute;right:3px;height:18px;width:18px;color:#515462}
+.canvas .dfIntro .frame{transform:rotate(2.15deg)}
+.canvas .dfIntro .frame:after{width:30%;left:35%}
+@media(hover:hover){
+ .dfPrint:hover{translate:0 -4px}
+ .dfPrint:hover .icon{color:#184ff0}
+}
+.dfSection{margin-top:clamp(62px,6vw,88px);padding-top:32px;border-top:1px solid var(--line)}
+.dfHeading{justify-content:space-between;flex-wrap:wrap;gap:10px 28px}
+.dfHeading h2{font-size:clamp(1.85rem,3.15vw,2.8rem);letter-spacing:-.06em}
+.dfHeading .mono{color:var(--gray)}
+.dfLessons,.dfStrip{gap:5%;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;margin-top:39px}
+.dfLessons .dfPrint img{aspect-ratio:3/2;object-position:center bottom}
+.canvas .dfLessons>div:first-child .dfPrint{transform:rotate(-1.1deg)}
+.canvas .dfLessons>div:last-child .dfPrint{transform:rotate(1deg)}
+.dfLessons h3{margin:32px 0 12px;letter-spacing:-.04em}
+.dfSection p{line-height:1.55;max-width:55ch;text-wrap:pretty}
+.dfTour p{margin-top:17px;max-width:72ch}
+.dfStrip{grid-template-columns:repeat(3,minmax(0,1fr));gap:2.8%}
+.canvas .dfStrip .dfPrint:first-child{transform:rotate(-2deg)}
+.canvas .dfStrip .dfPrint:nth-child(2){transform:rotate(.85deg)}
+.canvas .dfStrip .dfPrint:last-child{transform:rotate(-1deg)}
+.dfLinks{flex-wrap:wrap;justify-content:space-between;gap:26px;margin-top:68px}
+.dfLinks .link:first-child{gap:8px}
+.dfLinks img{width:clamp(270px,28vw,366px);aspect-ratio:1128/191;margin-right:14px}
+.view-community footer{margin-top:42px}
+.classic .dfPrint{box-shadow:none;background:none;color:var(--ink);padding:0}
+.classic .dfPrint span{font:530 .96rem/1.3 Inter,sans-serif;justify-content:flex-start;padding-left:0}
+.classic .dfPrint .icon{color:var(--gray)}
+.classic .dfLessons h3{margin-top:18px}
+html:has(dialog[open] .dfViewer){overflow:hidden}
+dialog:has(.dfViewer){width:min(92%,1100px,132dvh);max-height:94dvh;padding:0 18px 12px}
+dialog:has(.dfViewer) .dialogbar{padding:9px 0}
+.dfViewer img{touch-action:pan-y pinch-zoom;height:min(69dvh,62vw);object-fit:contain;background:color-mix(in srgb,var(--ink) 4%,transparent)}
+.dfControls{gap:8px;padding-top:10px}
+.dfControls>div{margin-right:auto;gap:4px 18px;flex-wrap:wrap}
+.dfControls .mono{color:var(--gray);white-space:nowrap}
+.dfControls button{display:grid;place-items:center;flex:0 0 44px;height:44px;border:1px solid var(--line);border-radius:50%;font-size:1.2rem}
+.dfControls button:hover{color:var(--blue);border-color:currentColor}
+.dfControls button:first-of-type .icon{transform:rotate(180deg)}
+@media(max-width:1040px){
+ .dfIntro{grid-template-columns:46% 49%;gap:5%}
+ .dfRoles dt{font-size:.94rem}
+ .dfRoles dd{font-size:.77rem}
+ .dfStrip .dfPrint span{padding-left:0;justify-content:flex-start;font-size:1.22rem}
+}
+@media(max-width:800px){
+ .page.view-community{padding-top:34px}
+ .dfIntro,.dfLessons,.dfStrip{grid-template-columns:minmax(0,1fr);gap:32px}
+ .dfIntro h1{font-size:clamp(2.35rem,11vw,4rem);margin-block:14px}
+ .dfIntro p{font-size:1.1rem;max-width:50ch}
+ .dfBrand{font-size:.76rem;gap:10px}
+ .dfBrand img{width:32px;height:32px}
+ .dfRoles{margin-top:22px}
+ .dfRoles>div{padding:9px 0}
+ .dfIntro .dfPrint,.dfStrip .dfPrint{width:97%;justify-self:center}
+ .dfPrint span{min-height:39px}
+ .dfHeading{flex-direction:column-reverse;align-items:flex-start}
+ .dfHeading .mono{font-size:.76rem}
+ .dfSection{padding-top:27px;margin-top:48px}
+ .dfLessons,.dfStrip{margin-top:26px;gap:34px}
+ .dfLessons h3{margin-top:21px}
+ .dfLessons .dfPrint img{aspect-ratio:auto}
+ .dfStrip .dfPrint span{justify-content:center;padding-left:26px;font-size:1.35rem}
+ .dfLinks{margin-top:50px;align-items:start;flex-direction:column}
+ .dfLinks .link:first-child{flex-wrap:wrap}
+ .dfLinks img{margin:0 0 6px;flex:1 0 100%;max-width:100%;width:100%}
+ .dfLinks .link:first-child{max-width:min(100%,410px)}
+ dialog:has(.dfViewer){width:95%;padding:0 10px 10px}
+ .dfControls>div{flex-direction:column;align-items:flex-start;font-size:.92rem}
+ .dfViewer img{height:min(65dvh,69vw)}
+}
+@media(max-width:389px){
+ .dfRoles>div{flex-direction:column;align-items:start;gap:2px}
+ .dfPrint span{font-size:1.2rem}
+}
+@media(max-height:520px) and (orientation:landscape){
+ dialog:has(.dfViewer){width:96%;max-height:98dvh;padding:0 10px}
+ dialog:has(.dfViewer) .dialogbar{padding:0}
+ .dfViewer img{height:calc(96dvh - 98px)}
+ .dfControls{padding:2px 0}
+}

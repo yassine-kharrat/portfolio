@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 86 86">
+  <style>
+    svg{color:#07080a;--line:#184ff0}
+    @media(prefers-color-scheme:dark){svg{color:white;--line:#92b1ff}}
+  </style>
+  <g transform="translate(1 6) scale(.98 1.24)" stroke-linejoin="round">
+    <path fill="currentColor" stroke="currentColor" stroke-width="2" d="M2 10C-1 5 3 1 7 5Q14 13 17 23C24 13 31 6 38 2C42 0 45 3 41 6C29 15 18 30 12 44C10 50 4 49 4 44C4 40 10 33 13 28Q8 16 2 10Z M46 8C48 1 54 2 54 7Q53 12 48 20Q65 8 74 5C79 3 82 7 77 10Q61 16 47 26C57 33 69 37 83 41C87 42 85 46 80 46C70 46 52 39 43 31L38 44C36 49 30 47 31 42Q32 37 46 8Z"/>
+    <path fill="var(--line)" stroke="var(--line)" stroke-width="1.6" d="M2 55Q20 49 56 50C64 50 66 52 60 53Q30 54 6 59C2 60 0 57 2 55Z"/>
+  </g>
+</svg>
