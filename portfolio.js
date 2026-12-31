@@ -14,6 +14,18 @@ const icons = {
  copy:'<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V3H3v13h2"/>'
 }
 const icon = n => '<svg class="icon" aria-hidden="true" viewBox="0 0 24 24">'+icons[n]+'</svg>'
+const linkedInUrl='https://www.linkedin.com/in/kharrat-yassine/'
+const linkedInMark=`<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path fill-rule="evenodd" d="M3.6 2h16.8A1.6 1.6 0 0 1 22 3.6v16.8a1.6 1.6 0 0 1-1.6 1.6H3.6A1.6 1.6 0 0 1 2 20.4V3.6A1.6 1.6 0 0 1 3.6 2ZM5 9.5h3v9.6H5ZM6.5 4.7a1.74 1.74 0 1 0 0 3.48 1.74 1.74 0 1 0 0-3.48ZM9.95 9.5h2.85v1.31c.4-.76 1.38-1.55 2.85-1.55 3 0 3.55 1.95 3.55 4.5v5.34h-2.98v-4.74c0-1.13-.02-2.58-1.58-2.58-1.57 0-1.71 1.23-1.71 2.5v4.82H9.95Z"/>
+   </svg>`
+// GitHub mark from Simple Icons (CC0), licensed in assets/icons-license.txt.
+const githubMark=`<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>`
+function contactProfiles(){
+ return `<div class="contactProfiles">
+  ${ext(linkedInUrl,linkedInMark+' LinkedIn','link socialLinkedIn')}
+  ${ext('https://github.com/yassine-kharrat',githubMark+' GitHub','link socialGithub')}
+ </div>`
+}
 const monogram='<svg class="yk" viewBox="0 0 86 60" aria-hidden="true"><path fill="currentColor" d="M2 10C-1 5 3 1 7 5Q14 13 17 23C24 13 31 6 38 2C42 0 45 3 41 6C29 15 18 30 12 44C10 50 4 49 4 44C4 40 10 33 13 28Q8 16 2 10Z M46 8C48 1 54 2 54 7Q53 12 48 20Q65 8 74 5C79 3 82 7 77 10Q61 16 47 26C57 33 69 37 83 41C87 42 85 46 80 46C70 46 52 39 43 31L38 44C36 49 30 47 31 42Q32 37 46 8Z"/><path fill="var(--blue)" d="M2 55Q20 49 56 50C64 50 66 52 60 53Q30 54 6 59C2 60 0 57 2 55Z"/></svg>'
 const picture=(src,alt='',lazy=false)=>'<img '+(lazy?'loading="lazy" ':'')+'draggable="false" src="assets/'+src+'" alt="'+alt+'">'
 const ext=(url,label,style='link')=>`<a class="${style}" href="${url}" target="_blank" rel="noopener noreferrer">${label} ${icon('external')}</a>`
@@ -47,10 +59,15 @@ function nav(){
   <div>${secondary.map(entry).join('')}</div>
  </nav>
  <div class="tools">
-  ${switcher()}
-  <button data-action="theme" title="Switch to ${dark?'light':'dark'} mode" aria-label="Switch to ${dark?'light':'dark'} mode">${icon(dark?'moon':'sun')}</button>
+  <a href="${linkedInUrl}" target="_blank" rel="noopener noreferrer" aria-label="Yassine Kharrat on LinkedIn (opens in a new tab)" title="LinkedIn">
+   ${linkedInMark}
+  </a>
   <button data-action="cv" class="resume" aria-label="Download CV" aria-haspopup="dialog">CV ${icon('download')}</button>
   <a href="${contactHref}"${mode==='classic'?' data-jump="sec-contact"':''}${active('contact')}>${mode==='classic'?'Contact':`Contact ${icon('external')}`}</a>
+ </div>
+ <div class="displayTools" role="group" aria-label="Display options">
+  ${switcher()}
+  <button class="lighting" data-action="theme" title="Switch to ${dark?'light':'dark'} mode" aria-label="Switch to ${dark?'light':'dark'} mode">${icon(dark?'moon':'sun')}</button>
  </div>`
 }
 function technicalDiagram(type){
@@ -240,19 +257,129 @@ function awardPhoto(a){
 function community(){
  return deepFlow.page()
 }
+// Small ink drawings for the personal notes, with the same palette as the rest of the board.
+function interestDrawing(subject){
+ const repeat=(n,draw)=>Array.from({length:n},(_,i)=>draw(i)).join('')
+ const art={
+  camera:()=>`
+   <g transform="rotate(-5 86 65)">
+    <path d="M25 42h126v59q0 6-7 6H31q-6 0-6-6Z" fill="var(--stock)"/>
+    <path d="M30 56h116v44H30z" fill="currentColor" fill-opacity=".08"/>
+    <path d="M30 56h116v44H30zM30 59h116M30 97h116" stroke-width=".9"/>
+    ${repeat(12,i=>`<path d="M${34+i*2.7} 62l-2 2m4 3-2 2m2 3-2 2m2 3-2 2m2 3-2 2m2 3-2 2m2 3-2 2" stroke-width=".6" opacity=".6"/>`)}
+    <path d="M34 38v-4h18v4m-15-5v-3h12v3m14 4 7-13h31l6 13m-33-13v-4h23v4m-20-2h17M117 37v-7h22v7" fill="var(--stock)"/>
+    ${repeat(7,i=>`<path d="M${119+i*3} 31v5" stroke-width=".9"/>`)}
+    <path d="M25 53V41q0-4 5-4h34l6-12h30l7 12h39q5 0 5 5v11Z" fill="var(--stock)"/>
+    <path d="M33 42h13v6H33zM50 42h4v6h-4zM76 30h18m-15 3h12m20 11h20m-20 3h10" stroke-width="1.2"/>
+    <circle cx="140" cy="45" r="3" class="inkBlue" fill="currentColor"/>
+    <path d="M130 57v40m3-39v39m3-39v39m3-39v39m3-39v39" stroke-width=".8"/>
+    <circle cx="83" cy="74" r="36" fill="var(--stock)"/>
+    ${repeat(48,i=>`<path transform="rotate(${7.5*i} 83 74)" d="M83 39v3" stroke-width=".9"/>`)}
+    <circle cx="83" cy="74" r="30"/>
+    <circle cx="83" cy="74" r="26" fill="currentColor" fill-opacity=".032"/>
+    <path d="M56 70a27 27 0 0 1 11-18m31 45q9-6 11-15" stroke-width="1.4"/>
+    <g class="inkBlue" transform="translate(83 74)" stroke-width="1.25">
+     <path d="M-16.7 18.4Q-15.5 2-19-12.5Q-11 0-11.9 21.7" fill="currentColor" fill-opacity=".12"/>
+     <path d="M-8.8-9.8l-3.1 6.2-5.3-2.9M-6.8-8.8l-4.1 9.9-4.9-2.4M-2.8-6.4l-6.6 12.6-5.6-.7" stroke-width="1.05"/>
+     <path d="M-2-6Q6.3 2.7 13.6 17.4" stroke-width="2.15"/>
+     <path d="M1.1-.8l1.8-1.3M4.6 3.9l1.8-1.2M7.8 8.8l1.8-1.1M10.9 14.2l1.8-1" stroke="var(--stock)" stroke-width=".8"/>
+     <path d="M12.4 15.2l1.4 2.6" stroke-width="2.95"/>
+     <path d="M-3.7-9.6C5.2-8.7 21-7.5 21.2-1.4Q21.3 1.4 17.6 1.2" fill="currentColor" fill-opacity=".08"/>
+     <path d="M-3.5-9.6C4.7-6.5 20.8-.2 18.3 5.2C15.9 10.1 3.6-1.2-3.5-9.6Z" fill="currentColor" fill-opacity=".14"/>
+     <path d="M.6-7.1Q12.5 2.9 18.5 4M7.2-4.2l-1.9 4m7.1-1L10 3.9" stroke-width=".72"/>
+     <path d="M-10.6-12.4Q-7-14-1.6-10Q2-6.3-1.5-4.7Q-8.6-6.4-10.6-12.4Z" fill="currentColor"/>
+     <path d="M-7.4-11.1Q-4.3-10.8-2.3-8.4" stroke="var(--stock)" stroke-width="1.15"/>
+     <circle cx="-9.1" cy="-14" r="2.55" fill="var(--stock)"/>
+     <circle cx="-11.9" cy="-11.9" r="3.85" fill="currentColor" stroke="var(--stock)" stroke-width=".9"/>
+     <circle cx="-13" cy="-13" r="1.1" fill="var(--stock)" stroke="none"/>
+    </g>
+    <path d="M16 58h9m126 0h8M23 51h-3v11m133-11h3v11"/>
+   </g>
+   <path d="m19 39-8-4m17-4-3-7m-6 9-6-6" class="inkBlue"/>
+   <path d="M42 117q29-1 48 0m-16 3 28-1m26-7h13" stroke-width=".9" opacity=".56"/>`,
+  mic:()=>`
+   <path d="M88 109q-16-3-28 0-29 7 15 9 32 1 39-4 4-5-26-5Z" fill="var(--stock)"/>
+   <path d="M56 113q10 4 34 3 17 0 21-4M81 91v19q2 3 8 0V91" fill="var(--stock)"/>
+   <path d="M55 55v11q0 26 30 26t30-28v-9h-5v9q0 23-25 23T60 65V55Z" fill="var(--stock)"/>
+   <path d="M52 56h65m-65-4h6v9h-6zm61 0h6v9h-6z" fill="var(--stock)"/>
+   <g transform="rotate(9 85 51)">
+    <rect x="64" y="12" width="42" height="70" rx="19" fill="var(--stock)"/>
+    <path d="M68 28q2-12 17-12t17 12m-32-3h30m-25-4h20" stroke-width="1.05"/>
+    ${repeat(6,i=>`<path d="M68 ${30+i*5}h13m8 0h13" stroke-width="2.3"/>`)}
+    <path d="M85 28v29m-20 3h40m-40 3h40"/>
+    <path d="M70 66q4 12 15 12t15-12" fill="currentColor" fill-opacity=".1"/>
+    ${repeat(7,i=>`<path d="M${76+i*3} 66v${8-Math.abs(3-i)}" stroke-width="1"/>`)}
+   </g>
+   <path d="M92 93c-1 26 46 27 50 11 4-15-25-11-18 0 5 8 26-9 36 1" class="inkBlue" stroke-width="2"/>
+   <path d="M74 94h22m-13 3v11m-34 11h21m18 2 21-1" stroke-width=".9"/>
+   <g class="inkBlue" stroke-width="2">
+    <path d="M19 48h6m4-6v12m5-18v24m5-30v36m5-25v14m84-17v13m5-24v34m5-28v22m5-16v10m5-5h7"/>
+   </g>`,
+  reading:()=>`
+   <g transform="rotate(8 83 64)">
+    <path d="M46 15h74v94H46Z" fill="var(--stock)"/>
+    <path d="M113 24h3v75h-3M48 105h68" stroke-width=".85"/>
+   </g>
+   <g transform="rotate(-7 71 64)">
+    <path d="M35 14h63l13 13v82H35Z" fill="var(--stock)"/>
+    <path d="M98 14v14h13M43 32h17m4 0h19" stroke-width="1.15"/>
+    <path d="M44 25h45m-45 16h52m-52 5h33" stroke-width="2.6"/>
+    <path d="M43 53h58m-58 6h27m-27 5h24m-24 5h27m-27 5h20m-20 8h26m-26 5h22m-22 5h25m-25 5h16M77 98h24" stroke-width="1.12"/>
+    <path d="M41 69q16-2 27 0m-26 6 20-1" class="inkBlue" stroke-width="3.7" opacity=".32"/>
+   </g>
+   <path d="M121 85l21 21q4 4 0 8-4 3-8-1l-20-22Z" fill="var(--stock)"/>
+   <path d="M120 97l7-6m-4 9 7-6m-2 6 11 11" stroke-width="1.1"/>
+   <circle cx="101" cy="69" r="29" fill="var(--stock)" stroke-width="2.2"/>
+   <circle cx="101" cy="69" r="24.6" stroke-width="1.2"/>
+   <g class="inkBlue">
+    <path d="M85 62l15-7 16 14-16 13-15-20 15 7-15 8 15 5V55m0 14h16" stroke-width="1.3"/>
+    ${[[85,62],[85,77],[100,55],[100,69],[100,82],[116,69]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3" fill="var(--stock)"/>`).join('')}
+   </g>
+   <path d="M132 45l7-9m-2 16 11-4m-9 12 7 1" class="inkBlue"/>
+   <path d="M31 117q29-2 70 0m-44 3 26-1m31-2h10" stroke-width=".9"/>`
+ }
+ return `<svg class="interestArt" aria-hidden="true" viewBox="0 0 170 128" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">${art[subject]()}</svg>`
+}
+
+function personalNotes(){
+ const heading=mode==='classic'?'h3':'h2'
+ const interests=[
+  ['camera','7 years of macro photography'],
+  ['mic','Voice-over recording'],
+  ['reading','Following GenAI research']
+ ]
+ return `<div class="personalNotes">
+  <section aria-labelledby="languages-title">
+   <${heading} id="languages-title">Languages</${heading}>
+   <p>I study engineering in French and use English for research.</p>
+   <dl class="languageList">
+    <div><dt>Arabic</dt><dd><b>Native</b></dd></div>
+    <div><dt>English</dt><dd><b>C1</b> IELTS 7.5/9</dd></div>
+    <div><dt>French</dt><dd><b>C1</b> Reading &amp; listening</dd><dd><b>B2</b> Speaking</dd></div>
+    <div><dt>German</dt><dd><b>A2</b> Basic</dd></div>
+   </dl>
+  </section>
+  <section aria-labelledby="interests-title">
+   <${heading} id="interests-title">Outside engineering</${heading}>
+   <p>I love how moving a lens a millimetre or pausing for a beat can change what people notice.</p>
+   <ul class="interestList" role="list">
+    ${interests.map(([subject,label])=>`<li>${interestDrawing(subject)}<span>${label}</span></li>`).join('')}
+   </ul>
+  </section>
+ </div>`
+}
 function about(){
  return `<div class="split about"><div>${lead('About me · Rennes, France','Yassine Kharrat<span>.</span>','I build AI agents and study what happens when they get things wrong.')}
  <p>At Addvocate.ai, I saw a sales assistant struggle to choose the right tool. Giving six agents narrower responsibilities made the system faster and more reliable. At KAUST, I took a related question into research. How can we tell when a confident report goes beyond its evidence?</p>
  <p>I’m pursuing a double degree in AI and cloud engineering at ESPRIT and IMT Atlantique. I’m looking for a contrat pro (work-study) starting in September 2027, with flexibility to relocate.</p>
  <div class="buttons"><button class="btn primary" data-action="cv">${icon('download')} Download CV</button><a href="#/contact" class="btn">Contact me</a></div></div>
  <div class="frame portrait">${picture('yassine.jpg','Yassine Kharrat')}<span>Rennes, France</span></div></div>
- <article><section><h2>Languages</h2><p>Arabic is my first language. I work in English (IELTS 7.5, C1) and French (C1 written comprehension and listening, B2 speaking). I also speak basic German (A2).</p></section>
- <section><h2>Outside engineering</h2><div><p>I’ve spent seven years practicing macro photography. I also record voice-overs and experiment with voice interfaces.</p></div></section></article>`
+ ${personalNotes()}`
 }
 function contact(){
  return `<section class="contact"><div class="contactCard"><div class="contactNote">Open to relocate · Sept 2027</div>${lead('Rennes, France','Contact me<span>.</span>','I’m looking for an AI engineering contrat pro (work-study) starting in September 2027, with flexibility to relocate.')}
  <div class="email"><a href="mailto:${mail}">${mail}</a><button data-action="copy" aria-label="Copy email address">${icon('copy')} <span aria-live="polite">Copy</span></button></div>
- <div class="buttons"><button data-action="cv" class="btn primary">${icon('download')} Download CV</button>${ext('https://linkedin.com/in/yassine-kharrat','LinkedIn')}${ext('https://github.com/yassine-kharrat','GitHub')}</div></div></section>`
+ <div class="buttons"><button data-action="cv" class="btn primary">${icon('download')} Download CV</button>${contactProfiles()}</div></div></section>`
 }
 const desktop=matchMedia('(min-width:1060px) and (min-height:650px)')
 let zoomAction=()=>{}
@@ -339,7 +466,7 @@ function classicPage(){
     <div class="buttons">
      <button class="btn primary" data-action="cv">${icon('download')} Download CV</button>
      <a href="#sec-contact" data-jump="sec-contact" class="btn">Contact me</a>
-     ${ext('https://linkedin.com/in/yassine-kharrat','LinkedIn')}
+     ${ext(linkedInUrl,'LinkedIn')}
      ${ext('https://github.com/yassine-kharrat','GitHub')}
     </div>
    </div>
@@ -465,22 +592,15 @@ function classicPage(){
 
   <section id="sec-about" class="cl-sec" aria-labelledby="sec-about-title">
    ${clHead('sec-about','Background','About')}
-   <div class="cl-grid2">
-    <div>
-     <p>At Addvocate.ai, I saw a sales assistant struggle to choose the right tool. Giving six agents narrower responsibilities made the system faster and more reliable. At KAUST, I took a related question into research: how can we tell when a confident report goes beyond its evidence?</p>
-    </div>
-    <div class="cl-aboutMeta">
-     <div><b>Languages</b><p>Arabic (native), English (IELTS 7.5, C1), French (C1 comprehension, B2 speaking), German (A2).</p></div>
-     <div><b>Outside engineering</b><p>Seven years practicing macro photography, voice-over recording, and experimenting with voice interfaces.</p></div>
-    </div>
-   </div>
+   <p>At Addvocate.ai, I saw a sales assistant struggle to choose the right tool. Giving six agents narrower responsibilities made the system faster and more reliable. At KAUST, I took a related question into research: how can we tell when a confident report goes beyond its evidence?</p>
+   ${personalNotes()}
   </section>
 
   <section id="sec-contact" class="cl-sec cl-contact" aria-labelledby="sec-contact-title">
    ${clHead('sec-contact','Rennes, France · Open to relocate','Contact')}
    <p class="cl-lead">Looking for an AI engineering contrat pro (work-study) starting in September 2027, with flexibility to relocate.</p>
    <div class="email"><a href="mailto:${mail}">${mail}</a><button data-action="copy" aria-label="Copy email address">${icon('copy')} <span aria-live="polite">Copy</span></button></div>
-   <div class="buttons"><button class="btn primary" data-action="cv">${icon('download')} Download CV</button>${ext('https://linkedin.com/in/yassine-kharrat','LinkedIn')}${ext('https://github.com/yassine-kharrat','GitHub')}</div>
+   <div class="buttons"><button class="btn primary" data-action="cv">${icon('download')} Download CV</button>${contactProfiles()}</div>
   </section>
  </div>`
 }
