@@ -43,7 +43,7 @@ const certificateBook=(()=>{
  function page(){
   return `<div class="certCollection">
    <div class="certContents">
-    <div class="certTitle"><h1>Credentials<span>.</span></h1>
+    <div class="certTitle"><h1>Certificates<span>.</span></h1>
      <button class="certJump" aria-expanded="false" aria-controls="certIndex">${mark('M3 5h2m4 0h12M3 12h2m4 0h12M3 19h2m4 0h12')}Index</button>
     </div>
     <nav id="certIndex" aria-label="Certificate index">${entries.map(indexEntry).join('')}</nav>
@@ -100,9 +100,9 @@ const certificateBook=(()=>{
       <button data-action="close" aria-label="Close preview" autofocus>${icon('close')}</button></div>
      <div class="certViewport"><button class="certZoom" aria-label="Zoom in" aria-pressed="false"><img alt=""></button></div>
      <div class="certViewerFoot">
-      <button aria-label="Previous credential" data-step="-1">${icon('arrow')}</button>
+      <button aria-label="Previous certificate" data-step="-1">${icon('arrow')}</button>
       <span class="certNumber" aria-live="polite"></span>
-      <button aria-label="Next credential" data-step="1">${icon('arrow')}</button>
+      <button aria-label="Next certificate" data-step="1">${icon('arrow')}</button>
       <div class="certReferences"></div>
      </div>
     </div>`

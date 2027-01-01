@@ -129,7 +129,7 @@ const degrees=(()=>{
    sample:['work/monkedh','Explore Monkedh'],
    source:['https://www.cti-commission.fr/wp-content/uploads/2023/10/esprit_tunisie_decision_202307.pdf','EUR-ACE master’s label for the program','CTI decision, PDF in French'],
    project:'Detecting 13 types of DDoS attacks',
-   lab:'WirelessCom Lab',kind:'Student research',
+   lab:'WirelessCom Lab',kind:'Research internship',
    note:'A network operator needs to know what triggered an alert. I helped build a model that detects attacks, distinguishes 13 types of DDoS traffic and estimates severity.',
    method:'We combined three transformers to examine timing, protocols and interactions between traffic features. Attention maps show which time windows and features the model focused on.',
    next:['experience/wirelesscom','See how the model works']

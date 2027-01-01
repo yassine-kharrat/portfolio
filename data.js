@@ -1,29 +1,9 @@
 const mail = 'yassine.kharrat@imt-atlantique.net'
 const paperTitle = 'SOCRates: Rating Hallucinations in LLM-Generated Security Operation Center Reporting'
-const sections = {experience:'Experience', work:'Projects', education:'Education', skills:'Skills', research:'Research', achievements:'Achievements', community:'Community', about:'About'}
-const professionalCases = [
- {
-  id:'addvocate', name:'Orchestrating a sales assistant',
-  hook:'A sales assistant that could finish a request even when one of its tools failed.',
-  problem:'A single ReAct agent had to choose among more than 30 tools. Asking it to prepare a meeting meant reading CRM records, finding notes and checking follow-ups in sequence. One failed call could stop the whole request.',
-  design:'I split the work across six specialists. A planner builds a dependency graph, then a runner starts independent tasks together and retries failed steps. The CRM agent can change a deal, while the meeting agent only sees the tools it needs to read and summarize a call.',
-  detail:'Redis holds active state and PostgreSQL stores the conversation. At 70% of the context window, a rolling summary frees space. Exact and semantic retrieval in Qdrant combine with a Neo4j graph to distinguish people and deals with similar names.',
-  result:'Median latency on complex requests fell from 11.8 to 2.0 seconds. Restricting each specialist’s tools cut tool-selection hallucinations by 90%.',
-  scale:'83% lower median latency', stack:'Python, FastAPI, NestJS, Redis, PostgreSQL, Qdrant, Neo4j'
- },
- {
-  id:'regnology', name:'Model distillation for financial reporting',
-  hook:'Teaching a small model to migrate financial reporting procedures to SQLX.',
-  problem:'The migration to Abacus360 meant rewriting calculation logic in a proprietary SQL dialect. Even with the target language documentation in context, a retrieval-only baseline converted just half of the test procedures successfully.',
-  design:'I built a ReAct teacher around GPT-4o, with a FAISS index of grammar, schemas and mappings. I turned successful conversions into a graph of small rewrite rules and worked examples for a smaller model to use locally.',
-  detail:'The expensive reasoning happens when a rule is learned. Later conversions can reuse that rule. The trade-off is maintaining the graph as the target grammar and financial schemas change.',
-  result:'Across 500 procedures, conversion success rose from 50% with plain RAG to 93% with the student. The student’s latency was about 75% lower than the teacher’s.',
-  scale:'93% success on 500 procedures',stack:'Python, LangChain, GPT-4o, FAISS, SQL, SQLX'
- },
-]
+const sections = {experience:'Experience', work:'Projects', education:'Education', skills:'Skills', research:'Research', achievements:'Awards', community:'Community', about:'About'}
 const projects = [
  {
-  id:'monkedh', name:'Monkedh',tag:'Multimodal AI',client:'ESPRIT × Ministry of Health · 2025',
+  id:'monkedh', name:'Monkedh',tag:'Multimodal AI',organization:'Ministry of Health',client:'ESPRIT × Ministry of Health · 2025',
   hook:'Combining a camera feed and a conversation into one emergency handoff.',
   problem:'A bystander trying to describe a scene may miss details visible on camera. Our six-person team worked with the Ministry of Health on a prototype that lets someone speak hands-free while a phone captures the scene.',
   design:'We paired a quantized SmolVLM model for quick visual checks with LLaVA for more detailed scene analysis. A separate audio pipeline transcribes speech and tracks vocal cues. A retrieval agent searches the Tunisian first-aid protocols indexed in Qdrant.',
@@ -32,13 +12,13 @@ const projects = [
   scale:'Live audio and video triage prototype',stack:'SmolVLM, LLaVA, Whisper, CrewAI, Qdrant, WebRTC, FastAPI',repo:'youssefbenlallahom/emergency-first-aid-app'
  },
  {
-  id:'pharmai',name:'PharmAI',tag:'Computer vision',client:'ESPRIT × Cogepha · 2025',
-  hook:'From a handwritten prescription to a pharmacist’s review.',
+  id:'pharmai',name:'PharmAI',tag:'Pharmacy AI',organization:'Cogepha',client:'ESPRIT × Cogepha · 2025',
+  hook:'An assistant for medicine lookups, prescription review and stock forecasting.',
   problem:'A pharmacy receives information in several forms, including handwritten instructions and product packaging. Our team of five worked with Cogepha to bring those inputs into one review flow.',
   design:'We used a convolutional network for packaging and LLaVA with image preprocessing for prescriptions. A retrieval assistant then looks up medication information for the pharmacist to check.',
   detail:'We kept inventory forecasting separate. An XGBoost model uses demand history to predict stock shortages independently of prescription interpretation.',
   result:'A partner pharmacist tested the prototype in a pharmacy. The pharmacist remains responsible for reviewing the extracted text and any flagged interactions.',
-  scale:'Prescription reading and review',stack:'LLaVA, OpenCV, Azure AI Foundry, LangChain, FastAPI, XGBoost',repo:'mazighahmed/AI_Project_pharmAI'
+  scale:'Pharmacy decision support',stack:'LLaVA, OpenCV, Azure AI Foundry, LangChain, FastAPI, XGBoost',repo:'mazighahmed/AI_Project_pharmAI'
  },
  {
   id:'nexaura',name:'Nexaura',tag:'Knowledge systems',client:'ESPRIT · 2025–26',
@@ -82,7 +62,7 @@ const jobs = [
   id:'kaust', company:'KAUST', role:'AI Researcher', date:'Jun – Dec 2026', place:'Thuwal, Saudi Arabia', type:'Internship, then part-time',
   summary:'I studied how to spot unsupported claims in AI-generated security reports at the CyberSaR Lab.',
   highlight:'First author', caption:'SOCRates · ACM TRUST 2027 submission',
-  focus:'I worked on LLM reliability at King Abdullah University of Science and Technology. My role included running evaluation jobs on a GPU cluster and writing the SOCRates manuscript as first author.',
+  focus:'I built a benchmark that checks AI-generated security reports claim by claim, separating what the evidence contradicts from what it can’t yet confirm, and wrote the SOCRates manuscript as first author.',
   skills:'Python, PyTorch, Transformers, Slurm, HPC'
  },
  {
@@ -93,7 +73,7 @@ const jobs = [
  {
   id:'regnology', company:'Regnology', role:'AI R&D Intern', date:'Jun – Jul 2025', place:'Tunis, Tunisia', type:'AI R&D engineering internship',
   summary:'I taught a smaller model to migrate financial reporting procedures to a proprietary SQL dialect.',
-  highlight:'50% → 93%', caption:'Conversion success on 500 procedures'
+  highlight:'93%', caption:'Conversion success on 500 procedures'
  },
  {
   id:'vermeg', company:'Vermeg', role:'Software & Data Engineering Intern', date:'Jun – Jul 2024', place:'Tunis, Tunisia', type:'Engineering internship',

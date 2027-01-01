@@ -46,7 +46,7 @@ const notebook=(()=>{
  function head(list){
   return `<div class="skillHeading"><h1>Skills<span>.</span></h1><div class="nbActions">
    <a class="nbList" aria-label="${list?'Notebook view':'List view'}" href="#/skills${list?'':'/list'}">${list?bookIcon:indexIcon}${list?'Notebook':'List view'}</a>
-   <a class="skillCerts" href="#/achievements/credentials"><span>View </span>credentials ${icon('arrow')}</a></div></div>`
+   <a class="skillCerts" href="#/achievements/credentials"><span>View </span>certificates ${icon('arrow')}</a></div></div>`
  }
  function page(active){
   const c=capabilities.find(item=>item.id===active)||capabilities[0]

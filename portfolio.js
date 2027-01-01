@@ -32,6 +32,9 @@ const ext=(url,label,style='link')=>`<a class="${style}" href="${url}" target="_
 const link=(path,label,style='link')=>`<a class="${style}" href="#/${path}">${label} ${icon('arrow')}</a>`
 function saved(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch{}}
 let mode=saved('yk.view')==='classic'?'classic':'canvas', dark=saved('yk.theme')==='dark', route, sub, cleanup=()=>{}
+function languages(){
+ return '<div class="fpLanguage" role="group" aria-label="Language"><button data-l="fr" lang="fr" aria-label="Français">FR</button><span>/</span><button data-l="en" lang="en" aria-label="English">EN</button></div>'
+}
 function switcher(){
  const grid=[3,10,17].map(x=>[3,10,17].map(y=>`<circle fill="currentColor" stroke="none" r="1.6" cx="${x}" cy="${y}"/>`).join('')).join('')
  const list='<path d="M3 4h2m3 0h9M3 10h2m3 0h9M3 16h2m3 0h9"/>'
@@ -42,7 +45,7 @@ function nav(){
  const current=route==='achievements'&&sub==='credentials'?'achievements/credentials':route
  const active=id=>mode==='canvas'&&id===current?' aria-current="page"':''
  const entry=id=>{
-  const label=id==='achievements/credentials'?'Credentials':sections[id]
+  const label=id==='achievements/credentials'?'Certificates':sections[id]
   if(mode==='classic'){
    const sec=id==='achievements/credentials'?'credentials':id
    return `<a href="#sec-${sec}" data-jump="sec-${sec}">${label}</a>`
@@ -68,17 +71,9 @@ function nav(){
  <div class="displayTools" role="group" aria-label="Display options">
   ${switcher()}
   <button class="lighting" data-action="theme" title="Switch to ${dark?'light':'dark'} mode" aria-label="Switch to ${dark?'light':'dark'} mode">${icon(dark?'moon':'sun')}</button>
+ ${languages()}
  </div>`
 }
-function technicalDiagram(type){
- const drawing=[
- '<path d="M15 58H48M152 58H185M100 8V28M100 88V108" stroke-dasharray="3 3"/><circle cx="100" cy="58" r="46"/><circle cx="100" cy="58" r="34"/><path d="m84 57 11 11 22-24" stroke="var(--blue)" stroke-width="3"/>',
- '<circle cx="100" cy="58" r="39" stroke-dasharray="3 4"/>'+Array.from({length:6},(_,i)=>'<g transform="rotate('+i*60+' 100 58)"><path d="M100 58V18"/><circle cx="100" cy="18" r="7" fill="var(--paper)"/></g>').join('')+'<circle cx="100" cy="58" r="11" fill="var(--blue)" stroke="none"/>',
- '<path d="M10 98H192M10 14V98M10 51H190" stroke-dasharray="3 3"/><path d="M24 98V55H87V98Z"/><path d="M110 98V17h63v81Z" fill="url(#hatch)" stroke="var(--blue)"/><g fill="currentColor" stroke="none" font-size="14" text-anchor="middle"><text x="55" y="48">50%</text><text x="142" y="12">93%</text></g>',
- ][type]
- return `<svg class="diagram" viewBox="0 0 200 116" stroke="currentColor" fill="none" aria-hidden="true"><defs><pattern id="hat${type}" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 4L4 0" stroke="var(--blue)"/></pattern></defs>${drawing.replaceAll('#hatch','#hat'+type)}</svg>`
-}
-const careerIcon=i=>technicalDiagram(i)
 // The same flat sketches illustrate the project index, canvas, and case studies.
 const projectSketches = {
  monkedh: {
@@ -102,22 +97,18 @@ const projectSketches = {
   <path class="verified" d="M217 67h34m-34 10h34m-34 10h20"/>`
  },
  pharmai: {
-  alt: 'A handwritten prescription is scanned and passed to a pharmacist for review.',
-  caption: 'A pharmacist reviews the extracted prescription and any flagged interactions.',
-  art: `
-  <rect x="15" y="15" width="77" height="100" rx="2"/>
-  <text x="25" y="47" font-size="29" font-weight="bold" font-family="Georgia,serif" fill="currentColor" stroke="none">℞</text>
-  <path d="M60 30h22M60 38h13" stroke-width="1.5"/>
-  <path d="M26 64q18-28 9-2t6-1q8-10 5 1t11-4q-3 9 15 2l9-2M26 83q18-13 21-9t-6 10q10-10 14-6t15-3M26 99q9-11 12-2t8-3q2 5 15 1" stroke-width="1.7"/>
-  <g class="accent">
-   <path d="M5 54v-9h9m79 0h9v9M5 75v9h9m79 0h9v-9" stroke-width="2.5"/>
-   <path d="M3 66h101" stroke-width="2.5"/>
-   <path d="M3 60h101v12H3z" fill="var(--blue)" opacity=".12" stroke="none"/>
-  </g>
-  <path class="lines" d="M114 65h37m-6-5 6 5-6 5"/>
-  <rect x="168" y="24" width="89" height="82" rx="3"/>
-  <path d="M178 44h12v12h-12zm0 28h12v12h-12zM204 47h41m-41 7h26m-26 21h41m-41 7h30" stroke-width="1.65"/>
-  <path class="verified" d="M180 48l5 5 11-14m-16 37 5 5 11-14" stroke-width="3"/>`
+  alt: 'A pharmacy assistant connects medicine references with prescription review.',
+  art: `<g transform="translate(12,28)">
+   <path d="M0 0h44l14 14v61H0ZM44 0v14h14"/>
+   <text x="9" y="25" fill="currentColor" font-size="19" stroke="none">℞</text>
+   <path d="M9 45q15-19 13-12T14 46Q31 34 30 40T45 37M10 60q9-7 13-4t21-4"/>
+   <path d="M67 36h21m-6-5 6 5-6 5" stroke="var(--ink)"/>
+   <g transform="translate(100,0)" stroke="var(--teal)">
+    <path d="M0 0q35-9 65 5 33-15 65-5v76q-34-6-65 6-35-12-65-6ZM65 5v77"/>
+    <path d="M13 14h36m-36 9h24m-24 11h38m-38 10h31m-31 10h37m-37 10h22M77 15h39M77 25h39M77 35h34M77 45h29" stroke-width="1.3"/>
+    <circle cx="106" cy="51" r="19" stroke="currentColor" fill="var(--bg)"/>
+    <path d="M99 51h14m-7-7v14m14 7 21 19" stroke="currentColor" stroke-width="3"/>
+   </g></g>`
  },
  nexaura: {
   alt: 'A legal question follows linked concepts back to a source in the Startup Act.',
@@ -150,8 +141,11 @@ function employerName(j){
  const file=j.id+(['kaust','addvocate'].includes(j.id)?'.svg':'.png')
  return `<span class="employerName">${picture(file)}${j.company}</span>`
 }
-function sheets(){
- return projects.slice(0,3).map(p=>`<a class="sheet" href="#/work/${p.id}"><h3>${p.name}</h3><span class="tag">${p.tag}</span>${projectIllustration(p.id)}<span class="go">Explore ${icon('external')}</span></a>`).join('')
+function clientLine(p){
+ return `<div class="clientLine"><span>Client</span><strong>${p.organization}</strong></div>`
+}
+function sheets(board=false){
+ return projects.slice(0,3).map(p=>`<a class="sheet" href="#/work/${p.id}"><h3>${p.name}</h3>${p.organization&&!board?clientLine(p):''}<span class="tag">${p.organization&&board?'<span>Client</span> · <span>'+p.organization+'</span>':p.tag}</span>${projectIllustration(p.id)}<span class="go">Explore ${icon('external')}</span></a>`).join('')
 }
 function home(){
  const title=(path,label)=>`<h2><a href="#/${path}">${label} ${icon('external')}</a></h2>`
@@ -167,30 +161,23 @@ function home(){
  <section class="selected">${title('experience','Professional experience')}
  <div class="log">${jobs.slice(0,3).map(j=>`<a class="employer" href="#/experience/${j.id}"><h3>${employerName(j)}</h3><span>${j.role}</span><time>${j.id==="addvocate"?"2025–26":j.date.slice(-4)}</time>${icon('external')}</a>`).join('')}</div></section>
  <section class="study">${title('research','Research')}
- <a href="#/research" class="manuscript paper"><div class="msmeta">LLM reliability <span>KAUST</span></div><b>SOCRates</b><strong>${paperTitle.slice(10)}</strong>
+ <a href="#/experience/kaust/abstract" class="manuscript paper"><div class="msmeta">LLM reliability <span>KAUST</span></div><b>SOCRates</b><strong>${paperTitle.slice(10)}</strong>
  <div class="excerpt">${picture('socrates.png','Excerpt from the SOCRates abstract')}</div><small>Submitted · ACM TRUST 2027</small></a></section>
  <section class="wall">${title('achievements','Trophy wall')}
- <a href="#/achievements" class="photos" aria-label="EY × Dauphine and more hackathon achievements"><div class="frame">${picture('gaica.png','Global AI Congress Africa')}</div><div class="frame">${picture('dauphine.png','EY × Dauphine hackathon · Second place')}<span>EY × Dauphine <b>2nd place</b></span></div></a></section>
- <section class="credentials">${title('achievements/credentials','Credentials')}
+ <a href="#/work/integricar" class="photos" aria-label="EY × Dauphine — IntegriCar"><div class="frame">${picture('gaica.png','Global AI Congress Africa')}</div><div class="frame">${picture('dauphine.png','EY × Dauphine hackathon · Second place')}<span>EY × Dauphine <b>2nd place</b></span></div></a></section>
+ <section class="credentials">${title('achievements/credentials','Certificates')}
  <a class="stack" href="#/achievements/credentials" aria-label="Eight NVIDIA certificates and AWS Academy badge">${picture('agents.png')}${picture('rag.png','NVIDIA Building RAG Agents with LLMs')}</a></section>
- <section class="outboard cases">${title('work','Selected projects')}<div class="sheets">${sheets()}</div></section>
+ <section class="outboard cases">${title('work','Selected projects')}<div class="sheets">${sheets(true)}</div></section>
  <section class="outboard gathering">${title('community','Community')}<a class="frame" href="#/community">${picture('deepflow/group.jpg','DeepFlow Club members on the steps at ESPRIT')}<span>DeepFlow Club</span></a></section>
  </div></div>
- <div class="deskbar"><div class="drag"><div class="atlas" aria-label="Canvas locations"><button data-action="projects" title="Pan to projects" aria-label="Pan to projects"></button><button data-action="reset" title="Pan to overview" aria-label="Pan to overview"></button><button data-action="archive" title="Pan to community and credentials" aria-label="Pan to community and credentials"></button></div>${icon('hand')} Drag to explore</div><div class="zoom">
+ <div class="deskbar"><div class="drag"><div class="atlas" aria-label="Canvas locations"><button data-action="projects" title="Pan to projects" aria-label="Pan to projects"></button><button data-action="reset" title="Pan to overview" aria-label="Pan to overview"></button><button data-action="archive" title="Pan to community and certificates" aria-label="Pan to community and certificates"></button></div>${icon('hand')} Drag to explore</div><div class="zoom">
  <button data-action="out" aria-label="Zoom out">−</button><button data-action="reset" title="Reset canvas" aria-label="Fit to screen"><output>100%</output></button><button data-action="in" aria-label="Zoom in">+</button><button class="mini" data-action="reset" aria-label="Recenter canvas">${icon('center')}</button></div></div>`
 }
 const lead=(label,title,info='')=>`<div class="lead"><div class="eyebrow">${label}</div><h1>${title}</h1>${info?'<p>'+info+'</p>':''}</div>`
 const figure=(src,alt)=>`<figure class="frame">${picture(src+'.png',alt,true)}</figure>`
 function work(){
- const n=projects.findIndex(p=>p.id===sub)
- if(n<0)return lead('Team builds & hackathons','Projects<span>.</span>')+
+ return lead('Team builds & hackathons','Projects<span>.</span>')+
  '<div class="sheets">'+sheets()+'</div><h2 class="sectionTitle">More projects</h2><div class="projectLedger">'+projects.slice(3).map(p=>`<a class="row" href="#/work/${p.id}"><strong>${p.name}</strong><span>${p.scale}</span>${icon('arrow')}</a>`).join('')+'</div>'
- const p=projects[n]
- return `<a class="back" href="#/work">‹ &nbsp; All projects</a>
- <div class="split case"><div>${lead(p.client,p.name+'<span>.</span>',p.hook)}${p.repo?ext('https://github.com/'+p.repo,'View on GitHub','btn primary'):link('experience','View experience')}</div>
- ${projectSketches[p.id]?'<figure class="sample">'+projectIllustration(p.id)+'<figcaption>'+projectSketches[p.id].caption+'</figcaption></figure>':p.photo?figure(p.photo,p.client):'<div class="bigType">'+p.scale+'</div>'}</div>
- <article>${[['The problem',p.problem],['System design',p.design],['Engineering decision',p.detail],['Outcome',p.result],['Tools',p.stack]].map(([a,b])=>`<section><h2>${a}</h2><p>${b}</p></section>`).join('')}</article>
- ${link('work/'+projects[(n+1)%projects.length].id,'Next project · '+projects[(n+1)%projects.length].name)}`
 }
 function experience(){
  return career.render(sub)
@@ -233,30 +220,20 @@ function research(){
 }
 function achievements(){
  if(sub==='credentials')return certificateBook.page()
- return `<div class="trophyIntro"><h1>Trophy Wall<span>.</span></h1><p><b>12 podium finishes</b> in 18+ hackathons</p></div>
+ return `<div class="trophyIntro"><h1>Awards<span>.</span></h1><p><b>12 podium finishes</b> in 18+ hackathons</p></div>
  <div class="gallery">${awards.map((a,i)=>`<section>
-  <button class="frame" data-action="photo" data-id="${i}" aria-label="Enlarge photo and read about ${a.title}" aria-haspopup="dialog">${picture(a.file+'.png',a.title,true)}<span class="awardCap"><span>${a.title}</span><b>${a.rank}</b></span></button>
+  <button class="frame" data-action="photo" data-id="${i}" aria-label="Read about ${a.title}" aria-haspopup="dialog">${picture(a.file+'.png',a.title,true)}<span class="awardCap"><span>${a.title}</span><b>${a.rank}</b></span></button>
   <div class="awardRank">${a.rank} <span>· ${a.date}</span></div>
-  <h2>${a.title}</h2><p>${a.caption}</p>
+  <h2>${a.title}</h2><p>${a.topic}</p>
   <div class="awardActions">
-   <button class="link" data-action="photo" data-id="${i}" aria-label="Read the story of ${a.title}" aria-haspopup="dialog">Read story ${icon('external')}</button>
-   ${a.project?link('work/'+a.project,'Explore project'):''}
+   <button class="link" data-action="photo" data-id="${i}" aria-label="Read the story of ${a.title}" aria-haspopup="dialog">${a.project?'Explore project':'Read story'} ${icon('external')}</button>
   </div>
  </section>`).join('')}</div>`
 }
-function awardPhoto(a){
- const proof=a.source?ext(a.source[1],a.source[0]):''
- popup(a.title,`<figure class="awardPhoto">
-  ${picture(a.file+'.png',a.title+' team')}
-  <figcaption><div class="mono">${a.rank} · ${a.date}</div>
-   <h3>${a.topic}</h3>
-   <p>${a.caption}</p><p>${a.detail}</p>${proof}
-  </figcaption>
- </figure>`)
-}
-function community(){
- return deepFlow.page()
-}
+
+function community(){return deepFlow.page()}
+function awardPhoto(a){location.hash=awardPath(a)}
+function awardPath(a){return a.project?'#/work/'+a.project:'#/awards/'+a.file}
 // Small ink drawings for the personal notes, with the same palette as the rest of the board.
 function interestDrawing(subject){
  const repeat=(n,draw)=>Array.from({length:n},(_,i)=>draw(i)).join('')
@@ -479,9 +456,9 @@ function classicPage(){
     ${roles.map(j=>`<article class="cl-job">
      <div class="cl-jobWhen"><time>${j.date}</time><span>${j.where||'Group Cloud Platform'}</span><small>${j.kind}</small></div>
      <div class="cl-jobMain">
-      <div class="cl-jobTop">${picture(j.logo,j.company)}<div><h3>${j.name}</h3><span>${j.role}${j.team?' · '+j.team:''}</span></div></div>
+      <div class="cl-jobTop">${picture(j.logo)}<div><h3>${j.name}</h3><span>${j.role}${j.team?' · '+j.team:''}</span></div></div>
       <p>${j.lead}</p>
-      <ul class="cl-points">${j.sections.map(([k,v])=>`<li><b>${k}:</b> ${v}</li>`).join('')}</ul>
+      ${link('experience/'+j.id,'View experience')}
       ${j.tools?`<div class="cl-tags">${j.tools.split(' · ').map(t=>`<span>${t}</span>`).join('')}</div>`:''}
      </div>
      <div class="cl-jobOutcome"><strong>${j.outcome}</strong>${j.note?`<span>${j.note}</span>`:''}</div>
@@ -493,12 +470,12 @@ function classicPage(){
    ${clHead('sec-work','Team builds &amp; hackathons','Projects','6 selected builds')}
    <div class="cl-grid2">
     ${projects.map(p=>`<article class="cl-card">
-     <div class="cl-cardMeta"><span>${p.client}</span><span class="cl-pill">${p.tag}</span></div>
-     <h3>${p.name}</h3>
+     <div class="cl-cardMeta"><span>${p.organization?'ESPRIT · 2025':p.client}</span><span class="cl-pill">${p.tag}</span></div>
+     <h3>${p.name}</h3>${p.organization?clientLine(p):''}
      <p class="cl-hook">${p.hook}</p>
-     <p>${p.design} ${p.result}</p>
+     <p>${p.result}</p>
      <div class="cl-cardFoot">
-      <span class="mono">${p.stack}</span>
+      ${link("work/"+p.id,"Explore project")}
       ${p.repo?ext('https://github.com/'+p.repo,'GitHub'):''}
      </div>
     </article>`).join('')}
@@ -536,30 +513,29 @@ function classicPage(){
     <article class="cl-card">
      <div class="cl-cardMeta"><span>First author · CyberSaR Lab, KAUST</span><span class="cl-pill">Submitted · ACM TRUST 2027</span></div>
      <h3>SOCRates — ${paperTitle.slice(10)}</h3>
-     <p>Security analysts use large language models to turn technical evidence into incident reports. A fabricated indicator can send an investigation in the wrong direction. Yet a claim that cannot be verified from an incomplete record may still be true.</p>
-     <p>We introduce SOC-HAL, a benchmark for evaluating individual claims in AI-generated security reports. It distinguishes statements that conflict with the evidence from those that remain unresolved, and connects each claim to the security issue and analyst decision impact.</p>
-     <div class="cl-cardFoot"><span class="mono">March 7–9, 2027 · Washington, DC &amp; online</span>${ext('https://eigtrust.acm.org/trust2027/','ACM TRUST 2027')}</div>
+     <p>How can an analyst tell whether a claim in an AI report is false or simply missing evidence?</p>
+     <div class="cl-cardFoot">${link('experience/kaust/abstract','Read the abstract')}${ext('https://eigtrust.acm.org/trust2027/','ACM TRUST 2027')}</div>
     </article>
     <article class="cl-card">
-     <div class="cl-cardMeta"><span>Co-author · RDI WirelessCom Lab, ESPRIT</span><span class="cl-pill">Jan – May 2026</span></div>
+     <div class="cl-cardMeta"><span>Co-author · RDI WirelessCom Lab, ESPRIT</span><time class="cl-pill">${roles.find(j=>j.id==="wirelesscom").date}</time></div>
      <h3>Explainable DDoS Detection with Transformer Experts</h3>
-     <p>An ensemble of three transformer experts examines timing, protocol context, and traffic feature interactions. A learned gate combines them to detect attacks, classify 13 DDoS types, and estimate severity, while attention maps highlight the time windows and features behind an alert.</p>
-     <div class="cl-cardFoot"><span class="mono">PyTorch · Multi-task learning · CIC-DDoS2019</span></div>
+     <p>At ESPRIT’s RDI WirelessCom Lab, I studied how a reviewer could trace a network alert to a specific moment in the traffic.</p>
+     <div class="cl-cardFoot">${link('experience/wirelesscom','Explore WirelessCom study')}</div>
     </article>
    </div>
   </section>
 
   <section id="sec-achievements" class="cl-sec" aria-labelledby="sec-achievements-title">
-   ${clHead('sec-achievements','Hackathons &amp; competitions','Achievements','12 podium finishes in 18+ hackathons')}
+   ${clHead('sec-achievements','Hackathons &amp; competitions','Awards','12 podium finishes in 18+ hackathons')}
    <div class="cl-awards">
     ${awards.map((a,i)=>`<article class="cl-award">
-     <button class="cl-awardImg" data-action="photo" data-id="${i}" aria-label="Enlarge photo for ${a.title}" aria-haspopup="dialog">${picture(a.file+'.png',a.title)}</button>
+     <button class="cl-awardImg" data-action="photo" data-id="${i}" aria-label="Read about ${a.title}" aria-haspopup="dialog">${picture(a.file+'.png',a.title)}</button>
      <div class="cl-awardBody">
       <div class="mono">${a.rank} · ${a.date}</div>
       <h3>${a.title}</h3>
-      <p>${a.caption}</p>
+      <p>${a.topic}</p>
       <div class="cl-awardLinks">
-       <button class="link" data-action="photo" data-id="${i}">Read story ${icon('external')}</button>
+       <button class="link" data-action="photo" data-id="${i}">${a.project?'Explore project':'Read story'} ${icon('external')}</button>
        ${a.source?ext(a.source[1],a.source[0]):''}
       </div>
      </div>
@@ -568,7 +544,7 @@ function classicPage(){
   </section>
 
   <section id="sec-credentials" class="cl-sec" aria-labelledby="sec-credentials-title">
-   ${clHead('sec-credentials','Certifications &amp; badges','Credentials',`${certs.length} verified records`)}
+   ${clHead('sec-credentials','Certifications &amp; badges','Certificates',`${certs.length} verified records`)}
    <div class="cl-certs">
     ${certs.map(c=>`<div class="cl-certRow">
      <span class="mono">${c.no}</span>
@@ -644,18 +620,20 @@ document.addEventListener('click',async e=>{
  }
 })
 document.addEventListener('keydown',e=>{
- if(!route&&desktop.matches&&!modal.open&&!e.ctrlKey&&!e.metaKey&&['ArrowRight','ArrowLeft','Home'].includes(e.key)){const loc=$('.atlas [aria-pressed=true]')?.dataset.action;zoomAction(e.key==='Home'?'reset':e.key==='ArrowLeft'?(loc==='archive'?'reset':'projects'):(loc==='projects'?'reset':'archive'))}
- if(!route&&desktop.matches&&!modal.open&&!e.ctrlKey&&!e.metaKey&&['+','=','-','0'].includes(e.key))zoomAction(e.key==='0'?'reset':e.key==='-'?'out':'in')
+ if(!route&&desktop.matches&&!modal.open&&!document.querySelector('#story[open]')&&!e.ctrlKey&&!e.metaKey&&['ArrowRight','ArrowLeft','Home'].includes(e.key)){const loc=$('.atlas [aria-pressed=true]')?.dataset.action;zoomAction(e.key==='Home'?'reset':e.key==='ArrowLeft'?(loc==='archive'?'reset':'projects'):(loc==='projects'?'reset':'archive'))}
+ if(!route&&desktop.matches&&!modal.open&&!document.querySelector('#story[open]')&&!e.ctrlKey&&!e.metaKey&&['+','=','-','0'].includes(e.key))zoomAction(e.key==='0'?'reset':e.key==='-'?'out':'in')
 })
 $('.skip').onclick=e=>{e.preventDefault();main.focus()}
 function render(){
+ if(window.stories?.route())return
  const tabFocus=route==='skills'&&document.activeElement?.matches('.nbTabs a:focus-visible')
  const views={experience,work,education,skills,research,achievements,community,about,contact}
  cleanup();cleanup=()=>{}
  if(modal.open)modal.close()
  ;[route,sub]=location.hash.replace(/^#\/?/,'').split('/')
+ if(route==='awards')route='achievements'
+ if(route==='certificates'){route='achievements';sub='credentials'}
  if(route==='journey')route='education'
- if(route==='work'&&['addy','sqlx'].includes(sub)){route='experience';sub=sub==='addy'?'addvocate':'regnology'}
  if(!Object.hasOwn(views,route))route=''
  if(mode==='classic'){
   root.className='classic'+(dark?' dark':'')
@@ -668,7 +646,7 @@ function render(){
  }
  root.className=mode+(route?' internal':' home')+(dark?' dark':'')
  nav()
- document.title=((route==='achievements'&&sub==='credentials'?'Credentials':'')||(route==='skills'&&capabilities.find(c=>c.id===sub)?.title)||(route==='experience'&&career.title(sub))||jobs.find(j=>j.id===sub)?.company||projects.find(p=>p.id===sub)?.name||sections[route]||(route?'Contact':'AI Engineering & Research'))+' · Yassine Kharrat'
+ document.title=((route==='achievements'&&sub==='credentials'?'Certificates':'')||(route==='skills'&&capabilities.find(c=>c.id===sub)?.title)||(route==='experience'&&career.title(sub))||jobs.find(j=>j.id===sub)?.company||projects.find(p=>p.id===sub)?.name||sections[route]||(route?'Contact':'AI Engineering & Research'))+' · Yassine Kharrat'
  main.innerHTML=route?`<div class="page view-${route}">${views[route]()}<footer><a href="#/" aria-label="Yassine Kharrat home"><span>Yassine Kharrat</span>${monogram}</a><a href="#/about">About</a><button data-action="cv">Download CV</button><a href="#/contact">Contact</a></footer></div>`:home()
  if(!route&&mode==='canvas')setupBoard()
  if(route==='achievements'&&sub==='credentials')cleanup=certificateBook.bind(main,modal)
@@ -677,8 +655,18 @@ function render(){
  const target=tabFocus&&route==='skills'?$('.nbTabs [aria-current]'):null
  ;(target||main).focus({preventScroll:true})
 }
-window.addEventListener('hashchange',render)
-render()
+// History traversal across language query strings can omit hashchange.
+// Both events may fire for one navigation, so render each destination once.
+let lastPop
+window.addEventListener('popstate',()=>{
+ lastPop=location.hash
+ render()
+})
+window.addEventListener('hashchange',()=>{
+ if(lastPop!==location.hash)render()
+ lastPop=undefined
+})
+// The story router starts the first render once the language catalog is ready.
 
 
 
